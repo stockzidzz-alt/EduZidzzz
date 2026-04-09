@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduZidzz | Belajar Tanpa Batas</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary: #4F46E5; /* Indigo Modern */
+            --primary-light: #EEF2FF;
+            --secondary: #10B981; /* Green Success */
+            --accent: #F59E0B; /* Orange Reward */
+            --bg: #F8FAFC;
+            --text-dark: #1E293B;
+            --text-gray: #64748B;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Background Edukasi (Floating Elements) */
+        body::before {
+            content: "Σ  π  { }  fx  < />";
+            position: fixed;
+            top: 10%;
+            left: 5%;
+            font-size: 5rem;
+            font-weight: 800;
+            color: rgba(79, 70, 229, 0.03);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "A+  ?  !  💡  Book";
+            position: fixed;
+            bottom: 10%;
+            right: 5%;
+            font-size: 4rem;
+            font-weight: 800;
+            color: rgba(16, 185, 129, 0.03);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 1rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .badge-display {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 4rem 8% 3rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- DASHBOARD STATS --- */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            border: 1px solid rgba(226, 232, 240, 0.5);
+            text-align: center;
+        }
+
+        .stat-card h2 { font-size: 2rem; color: var(--primary); margin: 5px 0; }
+        .stat-card p { font-size: 0.85rem; color: var(--text-gray); font-weight: 600; text-transform: uppercase; }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: width 0.8s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+        }
+
+        /* --- MODULE CARDS --- */
+        .main-content {
+            padding: 2rem 8%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 30px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            border: 1px solid #f1f5f9;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 50px -12px rgba(79, 70, 229, 0.15);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--primary-light);
+            width: 80px;
+            height: 80px;
+            line-height: 80px;
+            border-radius: 20px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .card h3 { margin-bottom: 10px; font-size: 1.4rem; }
+        .card p { color: var(--text-gray); margin-bottom: 2rem; line-height: 1.5; }
+
+        /* Tombol Utama */
+        .btn-action {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+            font-size: 1rem;
+        }
+
+        .btn-action:hover {
+            background: #4338CA;
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-action.completed {
+            background: var(--secondary);
+            cursor: default;
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.9);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--white);
+            width: 100%;
+            max-width: 600px;
+            padding: 3rem;
+            border-radius: 32px;
+            position: relative;
+            animation: modalSlide 0.4s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-box h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .modal-box p, .modal-box li {
+            font-size: 1.1rem;
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .btn-close-modal {
+            position: absolute;
+            top: 25px; right: 25px;
+            background: #f1f5f9;
+            border: none; width: 40px; height: 40px;
+            border-radius: 50%; cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-finish {
+            background: var(--secondary);
+            color: white;
+            padding: 1.2rem;
+            border: none;
+            border-radius: 18px;
+            width: 100%;
+            margin-top: 2rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        /* --- TOAST --- */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 15px 30px rgba(245, 158, 11, 0.3);
+            display: none;
+            z-index: 3000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-gray);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">EduZidzz</a>
+        <div class="badge-display" id="current-badge">🏅 Pelajar Baru</div>
+    </nav>
+
+    <header class="hero">
+        <h1>Investasi Terbaik adalah Ilmu 📚</h1>
+        <p>Halo Zidni! Yuk selesaikan misi belajar hari ini dan dapatkan rewardnya.</p>
+        
+        <div class="dashboard">
+            <div class="stat-card">
+                <p>Status Progress</p>
+                <h2 id="percent-text">0%</h2>
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <p>Materi Dikuasai</p>
+                <h2 id="count-text">0 / 3</h2>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="grid">
+            <div class="card">
+                <div>
+                    <div class="card-icon">🤝</div>
+                    <h3>Etika Pergaulan</h3>
+                    <p>Membangun relasi positif dan cara berkomunikasi yang asik di tongkrongan maupun sekolah.</p>
+                </div>
+                <button class="btn-action" id="btn-etika" onclick="openModule('etika')">Buka Materi</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icon">🧠</div>
+                    <h3>Mental Health</h3>
+                    <p>Mengenal diri sendiri, mengatur stres, dan menjaga mood tetap stabil saat tugas menumpuk.</p>
+                </div>
+                <button class="btn-action" id="btn-mental" onclick="openModule('mental')">Buka Materi</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <div class="card-icon">🚀</div>
+                    <h3>Tips Belajar</h3>
+                    <p>Teknik belajar efektif seperti Pomodoro dan Active Recall agar cepat paham dan tidak mudah lupa.</p>
+                </div>
+                <button class="btn-action" id="btn-tips" onclick="openModule('tips')">Buka Materi</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-box">
+            <button class="btn-close-modal" onclick="closeModule()">✕</button>
+            <div id="modal-content-area">
+                </div>
+            <button class="btn-finish" id="btn-claim">Selesai & Ambil Reward ✅</button>
+        </div>
+    </div>
+
+    <div id="toast">🔥 Hebat! Kamu naik level!</div>
+
+    <footer>
+        <p>&copy; 2026 EduZidzz. Dibuat dengan dedikasi untuk remaja Indonesia.</p>
+    </footer>
+
+    <script>
+        const moduleData = {
+            etika: {
+                title: "Etika Pergaulan",
+                content: `
+                    <p>Etika bukan berarti kaku, tapi soal menghargai:</p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Eye Contact:</strong> Bicara sambil menatap lawan bicara (bukan HP).</li>
+                        <li><strong>Circle Sehat:</strong> Pilih teman yang mendukung mimpimu, bukan yang menjerumuskan.</li>
+                        <li><strong>3 Kata Sakti:</strong> Maaf, Tolong, dan Terima Kasih. Jangan pernah lupa!</li>
+                    </ul>
+                `
+            },
+            mental: {
+                title: "Kesehatan Mental",
+                content: `
+                    <p>Menjaga pikiran sama pentingnya dengan menjaga fisik:</p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Social Media Break:</strong> Jangan bandingkan hidupmu dengan postingan orang lain.</li>
+                        <li><strong>Self-Care:</strong> Tidur cukup 8 jam adalah obat stres paling ampuh.</li>
+                        <li><strong>Bicara:</strong> Jika merasa berat, bercerita ke orang tua atau guru BK bukan tanda lemah.</li>
+                    </ul>
+                `
+            },
+            tips: {
+                title: "Tips Belajar Efektif",
+                content: `
+                    <p>Belajar cerdas, bukan belajar keras:</p>
+                    <ul style="margin-left: 20px;">
+                        <li><strong>Pomodoro:</strong> Belajar 25 menit, istirahat 5 menit. Ulangi!</li>
+                        <li><strong>Active Recall:</strong> Tes dirimu sendiri sebelum ujian, jangan cuma baca ulang catatan.</li>
+                        <li><strong>Lingkungan:</strong> Cari tempat yang tenang dan jauh dari gangguan kasur atau TV.</li>
+                    </ul>
+                `
+            }
+        };
+
+        let currentId = "";
+        let completed = new Set();
+
+        function openModule(id) {
+            currentId = id;
+            const overlay = document.getElementById('modal-overlay');
+            const area = document.getElementById('modal-content-area');
+            
+            area.innerHTML = `
+                <h2>${moduleData[id].title}</h2>
+                <div>${moduleData[id].content}</div>
+            `;
+            
+            overlay.style.display = 'flex';
+        }
+
+        function closeModule() {
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        document.getElementById('btn-claim').addEventListener('click', () => {
+            if (!completed.has(currentId)) {
+                completed.add(currentId);
+                
+                // Update Dashboard & Tombol
+                const btn = document.getElementById(`btn-${currentId}`);
+                btn.innerText = "Selesai Pelajari ✅";
+                btn.classList.add('completed');
+                
+                updateLogic();
+                showToast();
+            }
+            closeModule();
+        });
+
+        function updateLogic() {
+            const total = 3;
+            const count = completed.size;
+            const percent = Math.round((count / total) * 100);
+            
+            // Visual Updates
+            document.getElementById('count-text').innerText = `${count} / ${total}`;
+            document.getElementById('percent-text').innerText = `${percent}%`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+
+            // Badge Updates
+            const badge = document.getElementById('current-badge');
+            if (count === 1) badge.innerText = "🏅 Pelajar Bijak";
+            if (count === 2) badge.innerText = "🔥 Pelajar Antusias";
+            if (count === 3) badge.innerText = "👑 Master EduZidzz";
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3000);
+        }
+
+        // Close modal when clicking outside box
+        window.onclick = function(event) {
+            const overlay = document.getElementById('modal-overlay');
+            if (event.target == overlay) closeModule();
+        }
+    </script>
+</body>
+</html>
